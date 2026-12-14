@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APERTURE | Services</title>
+  <!-- Bootstrap 5 CSS from a free CDN: no install needed -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- 1. NAVIGATION MENU: collapses into a hamburger menu on phones -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">📷 APERTURE</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="aboutus.html">About Us</a></li>
+        </ul>
+        <!-- SEARCH: filters the cards below (see script.js) -->
+        <form class="d-flex" role="search" id="searchForm">
+          <input class="form-control me-2" type="search" id="searchBox" placeholder="Search photos..." aria-label="Search">
+          <button class="btn btn-warning" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="bg-dark text-white py-5">
+    <div class="container">
+      <h1 class="display-4 fw-bold">Our Services</h1>
+      <p class="lead">Explore our collection of professional images</p>
+    </div>
+  </header>
+
+  <!-- SERVICE CARDS SECTION -->
+  <section class="container py-5">
+    <p id="noResults" class="text-muted d-none">No items match your search.</p>
+    <div class="row g-4" id="cards"></div>
+  </section>
+
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center">
+      <span>© 2026 APERTURE</span>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS (makes the menu toggle and carousel work) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

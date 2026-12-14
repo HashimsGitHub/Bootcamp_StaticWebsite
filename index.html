@@ -13,22 +13,17 @@
   <!-- 1. NAVIGATION MENU: collapses into a hamburger menu on phones -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="#">📷 APERTURE</a>
+      <a class="navbar-brand fw-bold" href="index.html">📷 APERTURE</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
               aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="menu">
         <ul class="navbar-nav me-auto">
-          <li class="nav-item"><a class="nav-link" href="#gallery">Portfolio</a></li>
-          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link active" href="index.html">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="aboutus.html">About Us</a></li>
         </ul>
-        <!-- 2. SEARCH: filters the cards below (see script.js) -->
-        <form class="d-flex" role="search" id="searchForm">
-          <input class="form-control me-2" type="search" id="searchBox" placeholder="Search photos..." aria-label="Search">
-          <button class="btn btn-warning" type="submit">Search</button>
-        </form>
       </div>
     </div>
   </nav>
@@ -38,7 +33,7 @@
     <div class="container">
       <h1 class="display-4 fw-bold">APERTURE</h1>
       <p class="lead col-lg-6">Capturing moments that matter. Professional photography for weddings, portraits, events and more.</p>
-      <a href="#services" class="btn btn-warning btn-lg">View our services</a>
+      <a href="services.html" class="btn btn-warning btn-lg">View our services</a>
     </div>
   </header>
 
@@ -54,15 +49,15 @@
       <div class="carousel-inner rounded-4 shadow">
         <div class="carousel-item active">
           <img src="https://picsum.photos/seed/wedding1/1200/500" class="d-block w-100" alt="Wedding ceremony">
-          <div class="carousel-caption"><h5>Wedding Photography</h5><p>Timeless moments from your special day</p></div>
+          <div class="carousel-caption"><h5>Image 1</h5><p>Lorem ipsum dolor sit amet</p></div>
         </div>
         <div class="carousel-item">
           <img src="https://picsum.photos/seed/portrait2/1200/500" class="d-block w-100" alt="Family portrait">
-          <div class="carousel-caption"><h5>Family Portraits</h5><p>Beautiful memories to treasure</p></div>
+          <div class="carousel-caption"><h5>Image 2</h5><p>Consectetur adipiscing elit</p></div>
         </div>
         <div class="carousel-item">
           <img src="https://picsum.photos/seed/event3/1200/500" class="d-block w-100" alt="Corporate event">
-          <div class="carousel-caption"><h5>Event Coverage</h5><p>Professional event documentation</p></div>
+          <div class="carousel-caption"><h5>Image 3</h5><p>Sed do eiusmod tempor</p></div>
         </div>
       </div>
       <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
@@ -74,23 +69,13 @@
     </div>
   </section>
 
-  <!-- 5. SERVICE CATALOG CARDS: built by JavaScript from data -->
-  <section id="services" class="container py-5">
-    <h2 class="mb-4">Photography Services</h2>
-    <p id="noResults" class="text-muted d-none">No items match your search.</p>
-    <div class="row g-4" id="cards"></div>
-  </section>
-
-  <footer id="contact" class="bg-dark text-white py-4 mt-5">
-    <div class="container d-flex flex-wrap justify-content-between gap-2">
-      <span>© 2026 APERTURE · Inquiries: <a class="link-warning" href="mailto:hello@aperture.com">hello@aperture.com</a></span>
-      <span>Available Mon–Sun, by appointment</span>
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center">
+      <span>© 2026 APERTURE</span>
     </div>
   </footer>
 
   <!-- Bootstrap JS (makes the menu toggle and carousel work) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="data.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>
