@@ -5,78 +5,271 @@
   <meta http-equiv="Content-Language" content="en-US">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>APERTURE | Professional Photography</title>
-  <!-- Bootstrap 5 CSS from a free CDN: no install needed -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="style.css" rel="stylesheet">
+  <style>
+    /* Hero banner: dark overlay so white text is readable on any photo */
+    .hero {
+      min-height: 70vh;
+      background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+                  url("https://picsum.photos/seed/photography/1600/900") center / cover no-repeat;
+    }
+    /* Make cards lift slightly on hover */
+    .card { transition: transform .2s, box-shadow .2s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.15); }
+    .card img { height: 200px; object-fit: cover; }
+    .carousel-item img { height: 420px; object-fit: cover; }
+    @media (max-width: 576px) { .carousel-item img { height: 240px; } }
+    
+    /* Page sections */
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+  </style>
 </head>
 <body>
 
-  <!-- 1. NAVIGATION MENU: collapses into a hamburger menu on phones -->
+  <!-- NAVIGATION MENU: collapses into a hamburger menu on phones -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html">📷 APERTURE</a>
+      <a class="navbar-brand fw-bold" href="#" onclick="showPage('portfolio'); return false;">📷 APERTURE</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
               aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="menu">
         <ul class="navbar-nav me-auto">
-          <li class="nav-item"><a class="nav-link active" href="index.html">Portfolio</a></li>
-          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
-          <li class="nav-item"><a class="nav-link" href="aboutus.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('portfolio'); return false;">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('services'); return false;">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('about'); return false;">About Us</a></li>
         </ul>
+        <!-- SEARCH: filters the cards (only visible on services page) -->
+        <form class="d-flex" role="search" id="searchForm" style="display: none;">
+          <input class="form-control me-2" type="search" id="searchBox" placeholder="Search photos..." aria-label="Search">
+          <button class="btn btn-warning" type="submit">Search</button>
+        </form>
       </div>
     </div>
   </nav>
 
-  <!-- 3. HERO: big banner with background image (styled in style.css) -->
-  <header class="hero d-flex align-items-center text-white">
-    <div class="container">
-      <h1 class="display-4 fw-bold">APERTURE</h1>
-      <p class="lead col-lg-6">Capturing moments that matter. Professional photography for weddings, portraits, events and more.</p>
-      <a href="services.html" class="btn btn-warning btn-lg">View our services</a>
-    </div>
-  </header>
-
-  <!-- 4. PORTFOLIO GALLERY CAROUSEL -->
-  <section id="gallery" class="container py-5">
-    <h2 class="mb-4">Portfolio</h2>
-    <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
-      <div class="carousel-indicators">
-        <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  <!-- ==================== PORTFOLIO PAGE ==================== -->
+  <div id="portfolio" class="page-section active">
+    <!-- HERO SECTION -->
+    <header class="hero d-flex align-items-center text-white">
+      <div class="container">
+        <h1 class="display-4 fw-bold">APERTURE</h1>
+        <p class="lead col-lg-6">Capturing moments that matter. Professional photography for weddings, portraits, events and more.</p>
+        <a href="#" onclick="showPage('services'); return false;" class="btn btn-warning btn-lg">View our services</a>
       </div>
-      <div class="carousel-inner rounded-4 shadow">
-        <div class="carousel-item active">
-          <img src="https://picsum.photos/seed/wedding1/1200/500" class="d-block w-100" alt="Wedding ceremony">
-          <div class="carousel-caption"><h5>Image 1</h5><p>Lorem ipsum dolor sit amet</p></div>
+    </header>
+
+    <!-- PORTFOLIO GALLERY CAROUSEL -->
+    <section id="gallery" class="container py-5">
+      <h2 class="mb-4">Portfolio</h2>
+      <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#productCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
         </div>
-        <div class="carousel-item">
-          <img src="https://picsum.photos/seed/portrait2/1200/500" class="d-block w-100" alt="Family portrait">
-          <div class="carousel-caption"><h5>Image 2</h5><p>Consectetur adipiscing elit</p></div>
+        <div class="carousel-inner rounded-4 shadow">
+          <div class="carousel-item active">
+            <img src="https://picsum.photos/seed/wedding1/1200/500" class="d-block w-100" alt="Wedding ceremony">
+            <div class="carousel-caption"><h5>Image 1</h5><p>Lorem ipsum dolor sit amet</p></div>
+          </div>
+          <div class="carousel-item">
+            <img src="https://picsum.photos/seed/portrait2/1200/500" class="d-block w-100" alt="Family portrait">
+            <div class="carousel-caption"><h5>Image 2</h5><p>Consectetur adipiscing elit</p></div>
+          </div>
+          <div class="carousel-item">
+            <img src="https://picsum.photos/seed/event3/1200/500" class="d-block w-100" alt="Corporate event">
+            <div class="carousel-caption"><h5>Image 3</h5><p>Sed do eiusmod tempor</p></div>
+          </div>
         </div>
-        <div class="carousel-item">
-          <img src="https://picsum.photos/seed/event3/1200/500" class="d-block w-100" alt="Corporate event">
-          <div class="carousel-caption"><h5>Image 3</h5><p>Sed do eiusmod tempor</p></div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== SERVICES PAGE ==================== -->
+  <div id="services" class="page-section">
+    <!-- HERO SECTION -->
+    <header class="bg-dark text-white py-5">
+      <div class="container">
+        <h1 class="display-4 fw-bold">Our Services</h1>
+        <p class="lead">Explore our collection of professional images</p>
+      </div>
+    </header>
+
+    <!-- SERVICE CARDS SECTION -->
+    <section class="container py-5">
+      <p id="noResults" class="text-muted d-none">No items match your search.</p>
+      <div class="row g-4" id="cards"></div>
+    </section>
+  </div>
+
+  <!-- ==================== ABOUT PAGE ==================== -->
+  <div id="about" class="page-section">
+    <!-- HERO SECTION -->
+    <header class="bg-dark text-white py-5">
+      <div class="container">
+        <h1 class="display-4 fw-bold">About Us</h1>
+        <p class="lead">Learn more about APERTURE</p>
+      </div>
+    </header>
+
+    <!-- ABOUT CONTENT -->
+    <section class="container py-5">
+      <div class="row">
+        <div class="col-lg-8">
+          <h2 class="mb-4">Our Story</h2>
+          <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          
+          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+          
+          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+
+          <h3 class="mt-5 mb-3">Our Mission</h3>
+          <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+
+          <h3 class="mt-5 mb-3">Why Choose APERTURE?</h3>
+          <ul class="list-group">
+            <li class="list-group-item">✓ Professional expertise and attention to detail</li>
+            <li class="list-group-item">✓ State-of-the-art equipment and techniques</li>
+            <li class="list-group-item">✓ Personalized service tailored to your needs</li>
+            <li class="list-group-item">✓ Quick turnaround on edited photos</li>
+            <li class="list-group-item">✓ Competitive pricing and flexible packages</li>
+          </ul>
         </div>
       </div>
-      <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Previous</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next</span>
-      </button>
-    </div>
-  </section>
+    </section>
 
+    <!-- CONTACT DETAILS SECTION -->
+    <section class="bg-light py-5 mt-5">
+      <div class="container">
+        <h2 class="mb-4 text-center">Get In Touch</h2>
+        <div class="row">
+          <div class="col-md-4 text-center mb-4">
+            <h5>📧 Email</h5>
+            <p><a href="mailto:hello@aperture.com" class="text-decoration-none">hello@aperture.com</a></p>
+          </div>
+          <div class="col-md-4 text-center mb-4">
+            <h5>📞 Phone</h5>
+            <p><a href="tel:+1234567890" class="text-decoration-none">+1 (234) 567-8900</a></p>
+          </div>
+          <div class="col-md-4 text-center mb-4">
+            <h5>🕐 Hours</h5>
+            <p>Monday - Sunday<br>By appointment</p>
+          </div>
+        </div>
+        <div class="row mt-4">
+          <div class="col-md-12 text-center">
+            <h5>📍 Location</h5>
+            <p>123 Photography Lane<br>Creative City, CC 12345<br>United States</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER (shared across all pages) -->
   <footer class="bg-dark text-white py-4 mt-5">
     <div class="container text-center">
       <span>© 2026 APERTURE</span>
     </div>
   </footer>
 
-  <!-- Bootstrap JS (makes the menu toggle and carousel work) -->
+  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- PRODUCTS DATA -->
+  <script>
+    const PRODUCTS = [
+      { name: "Image 1", description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", image: "https://picsum.photos/seed/wedding1/600/400" },
+      { name: "Image 2", description: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.", image: "https://picsum.photos/seed/portrait2/600/400" },
+      { name: "Image 3", description: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.", image: "https://picsum.photos/seed/event3/600/400" },
+      { name: "Image 4", description: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", image: "https://picsum.photos/seed/family4/600/400" },
+      { name: "Image 5", description: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.", image: "https://picsum.photos/seed/newborn5/600/400" },
+      { name: "Image 6", description: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.", image: "https://picsum.photos/seed/product6/600/400" }
+    ];
+  </script>
+
+  <!-- PAGE NAVIGATION & SERVICES FUNCTIONALITY -->
+  <script>
+    // Show/hide pages
+    function showPage(pageName) {
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(pageName).classList.add('active');
+
+      // Show/hide search form based on page
+      const searchForm = document.getElementById('searchForm');
+      if (pageName === 'services') {
+        searchForm.style.display = 'flex';
+        // Render all products when switching to services
+        setTimeout(() => renderCards(PRODUCTS), 100);
+      } else {
+        searchForm.style.display = 'none';
+      }
+
+      // Collapse mobile menu
+      const navbarCollapse = document.querySelector('.navbar-collapse');
+      if (navbarCollapse.classList.contains('show')) {
+        document.querySelector('.navbar-toggler').click();
+      }
+
+      // Scroll to top
+      window.scrollTo(0, 0);
+    }
+
+    // Build one Bootstrap card per product and put them in <div id="cards">
+    function renderCards(list) {
+      const container = document.getElementById("cards");
+      container.innerHTML = "";
+      document.getElementById("noResults").classList.toggle("d-none", list.length > 0);
+
+      list.forEach(p => {
+        const col = document.createElement("div");
+        col.className = "col-12 col-md-6 col-lg-4";
+        col.innerHTML = `
+          <div class="card h-100">
+            <img class="card-img-top" alt="">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title"></h5>
+              <p class="card-text text-muted"></p>
+              <div class="mt-auto">
+                <a class="btn btn-outline-dark btn-sm w-100" href="#contact">Learn More</a>
+              </div>
+            </div>
+          </div>`;
+        col.querySelector("img").src = p.image;
+        col.querySelector("img").alt = p.name;
+        col.querySelector(".card-title").textContent = p.name;
+        col.querySelector(".card-text").textContent = p.description;
+        container.appendChild(col);
+      });
+    }
+
+    // Keep only products whose name or description contains the search text
+    function search(text) {
+      const q = text.trim().toLowerCase();
+      const results = PRODUCTS.filter(p =>
+        p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
+      renderCards(results);
+    }
+
+    document.getElementById("searchBox").addEventListener("input", e => search(e.target.value));
+    document.getElementById("searchForm").addEventListener("submit", e => {
+      e.preventDefault();
+      search(document.getElementById("searchBox").value);
+    });
+
+    // Initialize with portfolio page
+    showPage('portfolio');
+  </script>
 </body>
 </html>
