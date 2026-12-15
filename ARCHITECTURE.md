@@ -70,7 +70,7 @@
    → JavaScript hides Portfolio section
    → JavaScript shows Services section
    → NO page reload needed!
-   → URL stays: www.yourdomain.com
+   → URL becomes: www.yourdomain.com/#services
             ↓
 6. All navigation works the same way
    (Portfolio → Services → About Us)
@@ -95,7 +95,7 @@ Your Single-Page App:
        ↓
   Instant (no request to server)
        ↓
-  URL stays the same
+  URL fragment changes to #services
        ↓
   Much faster! ⚡
 ```
@@ -123,7 +123,7 @@ User sees: Portfolio page
         ↓
 User clicks: "Services"
         ↓
-JavaScript runs: showPage('services')
+JavaScript responds to the #services fragment
         ↓
 JavaScript: Hide portfolio div
 JavaScript: Show services div

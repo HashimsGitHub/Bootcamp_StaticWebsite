@@ -79,7 +79,7 @@ Expected:
   ✅ Website loads
   ✅ All navigation works
   ✅ HTTPS shows green lock
-  ✅ URL stays the same (no .html shown)
+  ✅ Navigation uses fragments such as #services (no separate .html pages)
 ```
 
 ---

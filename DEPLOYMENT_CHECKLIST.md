@@ -8,7 +8,7 @@
 - [ ] Click "Services" link - page should switch to services  
 - [ ] Click "About Us" link - page should switch to about page
 - [ ] Try searching for a photo in Services (e.g., "wedding")
-- [ ] Verify URL bar never changes (stays on index.html)
+- [ ] Verify navigation changes only the URL fragment (for example, #services)
 - [ ] Test on mobile device or use browser DevTools (F12 → Toggle device toolbar)
 
 ### Files to Deploy

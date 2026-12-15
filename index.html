@@ -30,19 +30,19 @@
   <!-- NAVIGATION MENU: collapses into a hamburger menu on phones -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="#" onclick="showPage('portfolio'); return false;">📷 APERTURE</a>
+      <a class="navbar-brand fw-bold" href="#portfolio">📷 APERTURE</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
               aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="menu">
         <ul class="navbar-nav me-auto">
-          <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('portfolio'); return false;">Portfolio</a></li>
-          <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('services'); return false;">Services</a></li>
-          <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('about'); return false;">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
         </ul>
         <!-- SEARCH: filters the cards (only visible on services page) -->
-        <form class="d-flex" role="search" id="searchForm" style="display: none;">
+        <form class="d-flex d-none" role="search" id="searchForm">
           <input class="form-control me-2" type="search" id="searchBox" placeholder="Search photos..." aria-label="Search">
           <button class="btn btn-warning" type="submit">Search</button>
         </form>
@@ -57,7 +57,7 @@
       <div class="container">
         <h1 class="display-4 fw-bold">APERTURE</h1>
         <p class="lead col-lg-6">Capturing moments that matter. Professional photography for weddings, portraits, events and more.</p>
-        <a href="#" onclick="showPage('services'); return false;" class="btn btn-warning btn-lg">View our services</a>
+        <a href="#services" class="btn btn-warning btn-lg">View our services</a>
       </div>
     </header>
 
@@ -148,7 +148,7 @@
     </section>
 
     <!-- CONTACT DETAILS SECTION -->
-    <section class="bg-light py-5 mt-5">
+    <section id="contact" class="bg-light py-5 mt-5">
       <div class="container">
         <h2 class="mb-4 text-center">Get In Touch</h2>
         <div class="row">
@@ -199,32 +199,29 @@
 
   <!-- PAGE NAVIGATION & SERVICES FUNCTIONALITY -->
   <script>
-    // Show/hide pages
-    function showPage(pageName) {
+    function showPageFromHash() {
+      const target = window.location.hash.slice(1);
+      const pageName = target === 'contact' ? 'about' :
+        target === 'services' || target === 'about' ? target : 'portfolio';
+
       document.querySelectorAll('.page-section').forEach(section => {
-        section.classList.remove('active');
+        section.classList.toggle('active', section.id === pageName);
       });
-      document.getElementById(pageName).classList.add('active');
+      document.getElementById('searchForm').classList.toggle('d-none', pageName !== 'services');
 
-      // Show/hide search form based on page
-      const searchForm = document.getElementById('searchForm');
-      if (pageName === 'services') {
-        searchForm.style.display = 'flex';
-        // Render all products when switching to services
-        setTimeout(() => renderCards(PRODUCTS), 100);
+      if (target === 'contact' || target === 'gallery') {
+        document.getElementById(target).scrollIntoView();
       } else {
-        searchForm.style.display = 'none';
+        window.scrollTo(0, 0);
       }
+    }
 
-      // Collapse mobile menu
+    document.querySelectorAll('.navbar a[href^="#"]').forEach(link => link.addEventListener('click', () => {
       const navbarCollapse = document.querySelector('.navbar-collapse');
       if (navbarCollapse.classList.contains('show')) {
         document.querySelector('.navbar-toggler').click();
       }
-
-      // Scroll to top
-      window.scrollTo(0, 0);
-    }
+    }));
 
     // Build one Bootstrap card per product and put them in <div id="cards">
     function renderCards(list) {
@@ -268,8 +265,9 @@
       search(document.getElementById("searchBox").value);
     });
 
-    // Initialize with portfolio page
-    showPage('portfolio');
+    renderCards(PRODUCTS);
+    window.addEventListener('hashchange', showPageFromHash);
+    showPageFromHash();
   </script>
 </body>
 </html>

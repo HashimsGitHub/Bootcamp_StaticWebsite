@@ -38,8 +38,8 @@ index.html ONLY (13KB - everything included!)
 
 ```
 ✅ User visits: https://www.yourdomain.com
-✅ Clicks "Services" → Section changes instantly, URL stays same
-✅ Clicks "About Us" → Section changes instantly, URL stays same
+✅ Clicks "Services" → Section changes instantly, URL ends in #services
+✅ Clicks "About Us" → Section changes instantly, URL ends in #about
 ✅ NO .html extensions EVER appear in URL bar
 
 Result: Professional, clean URLs! 🎉
@@ -72,14 +72,14 @@ Since everything is now in ONE file, you only need to edit `index.html`. Open it
 #### Business Branding (Near the top)
 ```html
 <title>APERTURE | Professional Photography</title>  <!-- Change this -->
-<a class="navbar-brand fw-bold" href="#">📷 APERTURE</a>  <!-- Change this -->
+<a class="navbar-brand fw-bold" href="#portfolio">📷 APERTURE</a>  <!-- Change this -->
 ```
 
 #### Navigation Menu
 ```html
-<li class="nav-item"><a class="nav-link" href="#" onclick="showPage('portfolio'); return false;">Portfolio</a></li>
-<li class="nav-item"><a class="nav-link" href="#" onclick="showPage('services'); return false;">Services</a></li>
-<li class="nav-item"><a class="nav-link" href="#" onclick="showPage('about'); return false;">About Us</a></li>
+<li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+<li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
 ```
 
 #### Portfolio Page (First section)
@@ -244,7 +244,7 @@ python3 -m http.server 8000
 |--------|-------------------|----------|
 | Files | 6+ (HTML, CSS, JS, etc) | 1 (index.html) |
 | Navigation | Reloads entire page | Swaps sections instantly |
-| URL bar | Changes (services.html, about.html) | Stays the same |
+| URL bar | Changes to another HTML file | Changes the section fragment (e.g. #services) |
 | Speed | 2-5 seconds per click | <100ms per click |
 | File size | 20-50KB total | 13KB total |
 | Hosting complexity | Medium | Simple |
@@ -254,23 +254,7 @@ python3 -m http.server 8000
 
 **How the magic works:**
 
-```javascript
-// When user clicks "Services":
-function showPage(pageName) {
-  // Hide all pages
-  document.querySelectorAll('.page-section').forEach(section => {
-    section.classList.remove('active');
-  });
-  
-  // Show only the clicked page
-  document.getElementById(pageName).classList.add('active');
-  
-  // No network request! All data already loaded.
-  // No page reload! Instant switch!
-}
-```
-
-All three pages (Portfolio, Services, About) are hidden in the HTML, and JavaScript switches between them. Users stay on the same URL the whole time!
+JavaScript reads the URL fragment and shows the corresponding section. Links such as `#services` can be bookmarked and opened directly without requesting another HTML file.
 
 ## 📝 Tips for Customization
 

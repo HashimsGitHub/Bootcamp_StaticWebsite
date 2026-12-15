@@ -130,7 +130,7 @@ Your new `index.html` uses **JavaScript-based client-side routing**:
 User clicks "Services" 
   → JavaScript hides portfolio section
   → JavaScript shows services section  
-  → URL stays the same (yourdomain.com)
+  → URL changes to yourdomain.com/#services
   → No page reload needed!
 ```
 
