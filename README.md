@@ -35,14 +35,14 @@ Edit `index.html`:
 2. **Enable static website hosting**:
    - Index document: `index.html`
    - Error document: `index.html` (required for SPA routing)
-3. **Upload `index.html`** (and optionally `404.html`) to the `$web` container. Upload `images/` only if you use local images.
+3. **Upload `index.html`** to the `$web` container. Images are served from Azure Blob Storage, so no local `images/` folder is needed.
 4. **Create an Azure CDN** (Standard Microsoft pricing tier) for HTTPS and a custom domain.
 5. **Update GoDaddy DNS**: add a CNAME record `www` → `yoursitename.azureedge.net`.
 6. **Wait for DNS propagation** (up to 24 hours).
 
 Expected result: https://www.yourdomain.com loads the Portfolio page, navigation works, and the HTTPS lock is shown.
 
-Do not upload old multi-page files (`services.html`, `aboutus.html`, `style.css`, `script.js`, `data.js`); they are no longer used.
+Do not upload old multi-page files (`services.html`, `aboutus.html`, `style.css`); they are no longer used.
 
 ### Estimated cost
 
