@@ -42,7 +42,7 @@ Edit `index.html`:
 
 Expected result: https://www.yourdomain.com loads the Portfolio page, navigation works, and the HTTPS lock is shown.
 
-Do not upload old multi-page files (`services.html`, `aboutus.html`, `style.css`); they are no longer used.
+Do not upload old multi-page files (`services.html`, `aboutus.html`); they are no longer used.
 
 ### Estimated cost
 
