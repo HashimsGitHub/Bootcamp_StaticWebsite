@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#202521">
+<meta name="description" content="Explore APERTURE's collection of nature photography, from coastal landscapes to quiet winter scenes.">
+<title>APERTURE — Nature in Focus</title>
+<style>
+:root{--ink:#202521;--muted:#666b63;--paper:#f7f5f0;--line:#deded7;--gold:#d4b78b;--darkgold:#795a32;--wrap:1120px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:125px}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em;line-height:1.12}
+h1{font-size:clamp(3.1rem,7.2vw,6.4rem)}
+h2{font-size:clamp(2.15rem,4.2vw,3.35rem)}
+h3{font-size:1.6rem}
+p{color:var(--muted)}
+[hidden]{display:none!important}
+.wrap{width:min(var(--wrap),calc(100% - 52px));margin:auto}
+.section{padding:75px 0}
+.section-heading{margin-bottom:28px}
+.section-heading p{margin-top:12px;max-width:650px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #b58b4d;outline-offset:4px}
+.skip{position:absolute;top:-100px;left:10px;z-index:100;background:var(--ink);color:white;padding:12px}
+.skip:focus{top:10px}
+.nav{background:#202521;color:white;position:sticky;top:0;z-index:20;border-bottom:1px solid #ffffff18}
+.nav-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.brand{display:inline-flex;align-items:center;gap:12px;font-weight:650;letter-spacing:.22em;font-size:1.05rem;white-space:nowrap}
+.brand-mark{width:28px;height:28px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;transform:rotate(-28deg);flex-shrink:0}
+.brand-mark:after{content:"";width:12px;height:12px;border:1.5px solid var(--gold);border-radius:2px;transform:rotate(45deg)}
+.nav-links{display:flex;gap:24px;align-items:center;font-size:.88rem;color:#e0e2de}
+.nav-links a:hover{color:var(--gold)}
+.search{display:flex;align-items:center;border:1px solid #ffffff44;border-radius:4px;overflow:hidden;max-width:270px;flex:1;background:#ffffff0a}
+.search:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.search input{width:100%;min-width:0;border:0;background:transparent;padding:10px 12px;color:#fff;font-size:.87rem;outline:0}
+.search input:focus-visible{outline:0}
+.search input::placeholder{color:#c9ccc5}
+.search input::-webkit-search-cancel-button{filter:invert(1)}
+.search button{border:0;border-left:1px solid #ffffff33;background:transparent;color:var(--gold);font-weight:650;padding:10px 13px;font-size:.84rem}
+.search button:hover{background:#ffffff11}
+.hero{position:relative;min-height:565px;display:flex;align-items:center;isolation:isolate;background:#303c31;color:white;overflow:hidden}
+.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#101a15de 0%,#101a1588 51%,#101a1525 100%),linear-gradient(0deg,#101a1538,transparent 45%)}
+.hero-inner{padding:74px 0}
+.hero h1{max-width:770px}
+.hero h1 em{color:#e2c8a0;font-weight:400}
+.hero p{color:#f0f1ec;max-width:520px;font-size:1.08rem;margin:23px 0 29px}
+.button{display:inline-flex;align-items:center;gap:14px;justify-content:center;min-height:49px;padding:10px 23px;background:var(--gold);color:var(--ink);font-size:.88rem;font-weight:650;border-radius:3px}
+.button:hover{background:#e4cba7}
+.hero-caption{position:absolute;bottom:17px;right:26px;color:#fff;font-size:.76rem;text-shadow:0 1px 5px black}
+.gallery{padding-bottom:0}
+.gallery-search-status{margin:0 0 18px;font-size:.93rem;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.gallery-search-status button{color:var(--darkgold);border:0;background:transparent;font-size:.85rem;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.car-container{background:#fff;border-radius:5px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 30px #2025210b}
+.slides{position:relative}
+.slide .slide-image{aspect-ratio:1.9;background:#1b221d;display:grid;place-items:center;overflow:hidden}
+.slide-image img{width:100%;height:100%;object-fit:contain}
+.slide-caption{padding:24px 30px 27px}
+.slide-caption p{margin-top:9px;max-width:830px;font-size:.96rem}
+.car-controls{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 30px;border-top:1px solid var(--line)}
+.car-arrows{display:flex;gap:10px}
+.arrow{width:44px;height:42px;display:grid;place-items:center;border:1px solid #bdc3b8;background:transparent;color:#202521;border-radius:3px;font-size:1.25rem}
+.arrow:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.arrow:disabled{opacity:.3;cursor:default}
+.arrow:disabled:hover{background:transparent;color:#202521;border-color:#bdc3b8}
+.dots{display:flex;align-items:center;gap:7px}
+.dot{width:28px;height:28px;border:0;background:transparent;border-radius:3px;display:grid;place-items:center;padding:0}
+.dot:after{content:"";width:9px;height:9px;border-radius:50%;background:#d2d5cf}
+.dot[aria-current="true"]:after{background:var(--darkgold)}
+.counter{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.photo-card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:5px;box-shadow:0 9px 24px #20252108}
+.photo-frame{aspect-ratio:3/4;background:#e5e3dc;overflow:hidden;display:grid;place-items:center}
+.photo-frame img{width:100%;height:100%;object-fit:contain}
+.card-caption{padding:23px 22px 26px}
+.card-caption p{margin-top:10px;font-size:.91rem}
+.no-results{background:#fff;padding:36px;border:1px solid var(--line);border-radius:4px}
+.about{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-inner{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.about-inner h2{max-width:400px}
+.about-inner p+p{margin-top:15px}
+.contact{background:#e9e6de}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px;align-items:start}
+.contact p{margin-top:14px}
+.contact-details{display:grid;gap:20px;line-height:1.6;font-style:normal}
+.contact-details div{border-bottom:1px solid #d0cdc4;padding-bottom:16px}
+.contact-details div:last-child{border-bottom:0;padding-bottom:0}
+.contact-details strong{display:block;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:var(--darkgold);margin-bottom:5px}
+.contact-details span{display:block}
+.footer{background:#202521;color:#dedfd9;padding:32px 0}
+.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.footer small{font-size:.82rem}
+.footer a:hover{color:var(--gold)}
+@media(max-width:920px){.nav-inner{gap:18px;flex-wrap:wrap;padding:16px 0}.nav-links{gap:16px}.search{max-width:240px}.section{padding:55px 0}.hero{min-height:500px}.gallery{padding-bottom:0}.card-grid{gap:15px}.about-inner,.contact-grid{gap:35px}}
+@media(max-width:700px){html{scroll-padding-top:145px}.wrap{width:calc(100% - 34px)}.nav-inner{min-height:0;gap:12px;justify-content:space-between}.nav-links{font-size:.81rem;gap:13px}.search{flex-basis:100%;max-width:none}.hero{min-height:480px}.hero-inner{padding:58px 0 73px}.hero-caption{right:17px}.section{padding:47px 0}.gallery{padding-bottom:0}.slide .slide-image{aspect-ratio:3/2}.slide-caption{padding:20px}.car-controls{padding:12px 17px}.card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card-caption{padding:17px}.card-caption h3{font-size:1.35rem}.about-inner,.contact-grid{grid-template-columns:1fr;gap:25px}}
+@media(max-width:450px){.brand{font-size:.91rem;letter-spacing:.16em;gap:8px}.brand-mark{width:23px;height:23px}.nav-links{gap:11px;font-size:.79rem}.hero h1{font-size:3.3rem}.hero p{font-size:1rem}.card-grid{grid-template-columns:1fr}.photo-frame{aspect-ratio:3/4;max-height:475px}.footer-row{align-items:start;flex-direction:column}.slide-caption h3{font-size:1.45rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main navigation">
+  <div class="wrap nav-inner">
+    <a href="#home" class="brand"><span class="brand-mark" aria-hidden="true"></span>APERTURE</a>
+    <div class="nav-links"><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    <form class="search" id="searchForm" role="search">
+      <input id="searchInput" type="search" aria-label="Search photographs" placeholder="Search photos…">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</nav>
+<main id="main">
+  <header class="hero" id="home">
+    <img class="hero-image" src="https://aiwebcontent.blob.core.windows.net/staticwebsite/images/HeroImage.webp" alt="" fetchpriority="high">
+    <div class="wrap hero-inner">
+      <h1>Nature, in<br><em>every frame.</em></h1>
+      <p>From the quiet beauty of a winter morning to the dramatic energy of the ocean, discover the extraordinary in the natural world.</p>
+      <a class="button" href="#portfolio">Explore the portfolio <span aria-hidden="true">↗</span></a>
+    </div>
+    <span class="hero-caption">The northern lights</span>
+  </header>
+  <section class="section gallery" id="portfolio">
+    <div class="wrap">
+      <div class="section-heading">
+        <h2>Landscape collection</h2>
+        <p>Expansive views of coastlines, wild waters and winter landscapes, captured in changing light.</p>
+      </div>
+      <div class="gallery-search-status" id="searchStatus" hidden><span id="searchStatusText" role="status"></span><button id="clearSearch" type="button">Clear search</button></div>
+      <div class="car-container" id="landscapeCarousel" role="region" aria-label="Landscape photograph carousel" aria-roledescription="carousel">
+        <div class="slides" id="slides" aria-live="polite">
+          <figure class="slide" data-photo="1">
+            <div class="slide-image"><img src="https://aiwebcontent.blob.core.windows.net/staticwebsite/images/image1.webp" alt="Rocky coastline and a sea arch overlooking calm water beneath a pink and purple sunset"></div>
+            <figcaption class="slide-caption"><h3>Coastal Serenity</h3><p>Soft evening colours settle over a rugged coastline. The still blue water and rocky sea arch create a peaceful contrast to the wild, weathered cliffs.</p></figcaption>
+          </figure>
+          <figure class="slide" data-photo="5" hidden>
+            <div class="slide-image"><img src="https://aiwebcontent.blob.core.windows.net/staticwebsite/images/image5.webp" alt="Golden sunlight between rocky sea formations with foamy waves flowing towards the foreground" loading="lazy"></div>
+            <figcaption class="slide-caption"><h3>Where the Ocean Meets the Land</h3><p>Waves sweep between dark rocks as golden light breaks through the horizon. Flowing water captures the untamed movement and energy of the coast.</p></figcaption>
+          </figure>
+          <figure class="slide" data-photo="6" hidden>
+            <div class="slide-image"><img src="https://aiwebcontent.blob.core.windows.net/staticwebsite/images/image6.webp" alt="Frost-covered fence posts and grasses in a snow-covered field at sunrise" loading="lazy"></div>
+            <figcaption class="slide-caption"><h3>Winter Stillness</h3><p>A blanket of snow covers the countryside while the rising sun casts warm amber light across a frosted fence and delicate ice-covered grasses.</p></figcaption>
+          </figure>
+        </div>
+        <div class="car-controls">
+          <div class="car-arrows"><button class="arrow" id="prev" type="button" aria-label="Previous landscape">←</button><button class="arrow" id="next" type="button" aria-label="Next landscape">→</button></div>
+          <div class="dots" id="dots" aria-label="Choose a landscape"></div>
+          <span class="counter" id="counter" aria-live="polite">1 / 3</span>
+        </div>
+      </div>
+      <p class="no-results" id="noResults" hidden>No photographs match your search. Try searching for words like snow, sunset, ocean or autumn.</p>
+    </div>
+  </section>
+  <section class="section" id="portraits">
+    <div class="wrap">
+      <div class="section-heading"><h2>Portrait & detail collection</h2><p>A closer perspective on nature, revealing the textures, colours and small details that make a scene memorable.</p></div>
+      <div class="card-grid">
+        <figure class="photo-card" data-photo="2">
+          <div class="photo-frame"><img src="https://aiwebcontent.blob.core.windows.net/staticwebsite/images/image2.webp" alt="A solitary frost-covered tree and patterned snow beneath a blue and pink twilight sky" loading="lazy"></div>
+          <figcaption class="card-caption"><h3>The Solitary Tree</h3><p>A single frost-covered tree stands against a deep blue winter sky, surrounded by delicate patterns in the snow and the gentle glow of twilight.</p></figcaption>
+        </figure>
+        <figure class="photo-card" data-photo="3">
+          <div class="photo-frame"><img src="https://aiwebcontent.blob.core.windows.net/staticwebsite/images/image3.webp" alt="An orange autumn leaf floating on a reflective lake with mountains and warm sunlight in the distance" loading="lazy"></div>
+          <figcaption class="card-caption"><h3>Autumn Reflections</h3><p>A golden autumn leaf floats on a quiet lake, mirroring the surrounding mountains and warm sunlight. A small detail reveals the beauty of the changing seasons.</p></figcaption>
+        </figure>
+        <figure class="photo-card" data-photo="4">
+          <div class="photo-frame"><img src="https://aiwebcontent.blob.core.windows.net/staticwebsite/images/image4.webp" alt="An expanse of purple heather beneath a soft pink sunrise and misty distant hills" loading="lazy"></div>
+          <figcaption class="card-caption"><h3>A Field of Heather</h3><p>Purple heather stretches towards distant, misty hills as the first light of dawn colours the sky. An intimate view of a landscape rich with seasonal colour.</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="about section" id="about">
+    <div class="wrap about-inner">
+      <h2>See the world differently.</h2>
+      <div><p>APERTURE is a nature photography portfolio celebrating the beauty of the outdoors. Each photograph invites you to pause, observe and appreciate the way light transforms familiar landscapes.</p>
+      <p>Explore dramatic coastlines, changing seasons and quiet natural details — a collection inspired by the extraordinary moments found in everyday nature.</p></div>
+    </div>
+  </section>
+  <section class="contact section" id="contact">
+    <div class="wrap contact-grid">
+      <div><h2>Contact us</h2><p>For general enquiries about the collection, prints or image use, please get in touch.</p></div>
+      <!-- SAMPLE CONTACT DETAILS: replace with the actual business information before publishing. -->
+      <address class="contact-details">
+        <div><strong>Studio address</strong><span>123 Studio Lane</span><span>Your City, Australia</span></div>
+        <div><strong>Email</strong><span>hello@aperture.example</span></div>
+        <div><strong>Phone</strong><span>+61 4XX XXX XXX</span></div>
+        <div><strong>Business hours</strong><span>Monday – Friday, 9 am – 5 pm</span></div>
+      </address>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer-row">
+    <a href="#home" class="brand"><span class="brand-mark" aria-hidden="true"></span>APERTURE</a>
+    <small>© <span id="year">2026</span> APERTURE. All rights reserved.</small>
+    <a href="#home">Back to top ↑</a>
+  </div>
+</footer>
+<script>
+/* Carousel and live search. All assets are the original Azure Blob images. */
+const slides = Array.from(document.querySelectorAll(".slide"));
+const cards = Array.from(document.querySelectorAll(".photo-card"));
+const carousel = document.getElementById("landscapeCarousel");
+const portraits = document.getElementById("portraits");
+const searchInput = document.getElementById("searchInput");
+const dots = document.getElementById("dots");
+const counter = document.getElementById("counter");
+const prev = document.getElementById("prev");
+const next = document.getElementById("next");
+let visibleSlides = slides.slice();
+let current = 0;
+
+function renderCarousel() {
+  slides.forEach(slide => { slide.hidden = slide !== visibleSlides[current]; });
+  carousel.hidden = visibleSlides.length === 0;
+  prev.disabled = next.disabled = visibleSlides.length < 2;
+  counter.textContent = visibleSlides.length ? (current + 1) + " / " + visibleSlides.length : "0 / 0";
+  Array.from(dots.children).forEach((dot, i) => dot.setAttribute("aria-current", String(i === current)));
+}
+function rebuildDots() {
+  dots.replaceChildren();
+  visibleSlides.forEach((slide, i) => {
+    const button = document.createElement("button");
+    button.className = "dot";
+    button.type = "button";
+    button.setAttribute("aria-label", "Show " + slide.querySelector("h3").textContent);
+    button.addEventListener("click", () => { current = i; renderCarousel(); });
+    dots.appendChild(button);
+  });
+}
+function move(direction) {
+  if (visibleSlides.length < 2) return;
+  current = (current + direction + visibleSlides.length) % visibleSlides.length;
+  renderCarousel();
+}
+prev.addEventListener("click", () => move(-1));
+next.addEventListener("click", () => move(1));
+carousel.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    move(event.key === "ArrowLeft" ? -1 : 1);
+  }
+});
+let touchStart = null;
+carousel.addEventListener("touchstart", e => { touchStart = e.changedTouches[0].screenX; }, {passive:true});
+carousel.addEventListener("touchend", e => {
+  if (touchStart === null) return;
+  const dx = e.changedTouches[0].screenX - touchStart;
+  touchStart = null;
+  if (Math.abs(dx) > 65) move(dx > 0 ? -1 : 1);
+}, {passive:true});
+function filterPhotos() {
+  const query = searchInput.value.trim().toLowerCase();
+  const match = item => {
+    const haystack=(item.textContent + " " + item.querySelector("img").alt).toLowerCase();
+    return query.split(/\s+/).every(word => haystack.includes(word));
+  };
+  visibleSlides = slides.filter(match);
+  current = 0;
+  rebuildDots();
+  renderCarousel();
+  let cardCount = 0;
+  cards.forEach(card => { card.hidden = !match(card); if (!card.hidden) cardCount++; });
+  portraits.hidden = cardCount === 0;
+  const total = visibleSlides.length + cardCount;
+  document.getElementById("searchStatus").hidden = !query;
+  document.getElementById("searchStatusText").textContent = total + (total === 1 ? " photograph" : " photographs") + ' found for "' + searchInput.value.trim() + '"';
+  document.getElementById("noResults").hidden = total !== 0;
+  document.querySelector("#portfolio .section-heading").hidden = !!query && visibleSlides.length === 0;
+}
+searchInput.addEventListener("input", filterPhotos);
+document.getElementById("searchForm").addEventListener("submit", event => {
+  event.preventDefault();
+  filterPhotos();
+  document.getElementById("portfolio").scrollIntoView();
+});
+document.getElementById("clearSearch").addEventListener("click", () => {
+  searchInput.value = "";
+  filterPhotos();
+  searchInput.focus();
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+rebuildDots();
+renderCarousel();
+</script>
+</body>
+</html>
