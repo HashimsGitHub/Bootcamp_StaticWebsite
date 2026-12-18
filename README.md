@@ -1,41 +1,76 @@
 # APERTURE | Nature in Focus
 
-APERTURE is an elegant, responsive single-page photography website for a small business. It showcases six original nature photographs, with a northern-lights hero banner, a landscape carousel, a collection of portrait and square photographs, and basic business information.
+## High School Summer Training — Build and Publish a Website
 
-The entire website consists of one HTML file with embedded CSS and vanilla JavaScript. Photographs are hosted in Azure Blob Storage.
+In this activity, you will customize a small business photography website and publish it on the internet using Microsoft Azure Blob Storage.
 
-## Features
+You will learn how HTML, CSS and JavaScript work together, how cloud storage can host a simple website, and how a custom domain can display your website.
 
-- Single-page navigation to Portfolio, About and Contact sections.
-- Full-width hero banner with responsive layout.
-- Landscape carousel with previous/next controls, position indicators, keyboard arrow controls and mobile swipe support.
-- Responsive photograph cards for portrait and square images.
-- Descriptive titles, captions and alternative text for each photograph.
-- Navigation search bar that filters photograph titles, descriptions and alternative text across both collections.
-- Generic business address, telephone, email and business hours.
-- No Bootstrap, external JavaScript libraries, backend, contact form, authentication, database, payments or shopping cart.
+## What is included?
 
-## Project structure
+APERTURE is a responsive, single-page nature photography website featuring:
+
+- A large photographic hero banner.
+- Three landscape images displayed in a carousel.
+- Three portrait and square images displayed as cards.
+- A working search bar that filters photographs by title and description.
+- About and Contact sections with sample business contact details.
+- HTML, CSS and JavaScript in a single file.
+
+No backend, database, login, web server or additional software packages are required.
+
+## 1. Project files
+
+Rename the provided `APERTURE_Small_Business.html` file to `index.html`.
 
 ```text
 aperture/
-├── index.html    # Complete website (HTML, CSS and JavaScript)
-└── README.md     # Setup, customization and deployment instructions
+├── index.html
+└── README.md
 ```
 
-The delivered website file is named `APERTURE_Small_Business.html`. Rename it to `index.html` for deployment, or configure the hosting service to use its original filename.
+The HTML file contains three main parts:
 
-There is no local images folder required. All seven images (including the hero banner) are loaded from the existing Azure Blob Storage URLs.
+| Technology | Purpose |
+| --- | --- |
+| HTML | Defines the website content and structure. |
+| CSS | Controls colours, fonts, layout and responsive design. |
+| JavaScript | Makes the carousel and search bar interactive. |
 
-## Photograph collection
+All photographs are already hosted in Azure Blob Storage, so no local images folder is needed.
 
-Image base URL:
+## 2. Open and test your website
+
+1. Open the project folder in Visual Studio Code or another text editor.
+2. Double-click `index.html` to open it in your web browser.
+3. Select the navigation links and try the carousel arrows.
+4. Search for words such as `ocean`, `winter`, `autumn` or `heather`.
+5. Click **Clear search** to restore the complete collection.
+6. Resize your browser window to see how the website adapts to a smaller screen.
+
+You need an internet connection to display the cloud-hosted photographs.
+
+## 3. Customize your website
+
+Open `index.html` in your text editor and try making the following changes:
+
+- Change the business name and hero headline.
+- Modify the colours and fonts in the `<style>` section.
+- Edit the photograph titles and descriptions.
+- Update the About section.
+- Replace the sample contact details with fictional business information for your training project.
+
+Save the file and refresh the browser after each change. Do not publish your personal address, private telephone number or other sensitive information.
+
+### Photograph collection
+
+The existing images use the following Azure Blob Storage folder:
 
 ```text
 https://aiwebcontent.blob.core.windows.net/staticwebsite/images/
 ```
 
-| Image filename | Title | Display |
+| Filename | Title | Display |
 | --- | --- | --- |
 | HeroImage.webp | The northern lights | Hero banner |
 | image1.webp | Coastal Serenity | Landscape carousel |
@@ -45,145 +80,148 @@ https://aiwebcontent.blob.core.windows.net/staticwebsite/images/
 | image3.webp | Autumn Reflections | Portrait card |
 | image4.webp | A Field of Heather | Square image card |
 
-The original Azure images are retained. No additional photographs need to be downloaded or uploaded if the existing URLs remain accessible.
+You may use these existing images or replace them with your own photographs that you have permission to publish.
 
-## Run locally
+## 4. Publish your website to Azure Blob Storage
 
-### Option 1: Open the HTML file
+For this training activity, the website will be hosted directly inside a normal Azure Blob Storage container. There is no need to enable the Azure Static website feature or configure additional hosting services.
 
-Open `index.html` (or `APERTURE_Small_Business.html`) directly in a web browser. Internet access is needed for the Azure-hosted photographs.
+### Step 1 — Create a Storage Account
 
-### Option 2: Serve the website locally
+1. Sign in to the [Azure portal](https://portal.azure.com).
+2. Open **Storage accounts**.
+3. Create a Storage Account, or select the account provided by your instructor.
+4. Choose a unique account name using lowercase letters and numbers.
 
-From the project directory, run:
+### Step 2 — Allow public access to the website
 
-```bash
-python3 -m http.server 8000
+1. Open the Storage Account.
+2. Under **Settings**, open **Configuration**.
+3. Enable **Allow Blob anonymous access**, if permitted by your instructor.
+4. Save the settings.
+
+Use an account dedicated to public training website files. If your school or organization blocks public access, ask your instructor for assistance rather than changing security policies. Never upload private documents or credentials to a public container.
+
+### Step 3 — Create a container
+
+1. Under **Data storage**, select **Containers**.
+2. Select the option to add a new container.
+3. Give it a name such as `aperture` or the project name assigned by your instructor.
+4. Set its anonymous access level to **Blob** (public read for individual blobs only).
+5. Create the container.
+
+With Blob-level anonymous access, visitors may read files when they know the file URL, but cannot anonymously list the contents of the container.
+
+If your instructor has already created a suitable public container, use that container and continue to Step 4.
+
+### Step 4 — Upload index.html
+
+1. Open the container you created.
+2. Select **Upload**.
+3. Choose your customized `index.html` file.
+4. Upload the file.
+5. Open the uploaded blob and check its properties. The **Content-Type** should be `text/html`. If the browser downloads the file instead of displaying it, check the content type and ensure the content disposition is not set to download as an attachment.
+
+### Step 5 — Open your live website
+
+Copy the blob URL displayed in the Azure portal. Your website URL will follow this format:
+
+```text
+https://YOUR-ACCOUNT.blob.core.windows.net/YOUR-CONTAINER/index.html
 ```
 
-Visit <http://localhost:8000/> after renaming the website file to `index.html`. If you retain the original filename, open <http://localhost:8000/APERTURE_Small_Business.html>.
+For example:
 
-No package installation or build process is required.
+```text
+https://studentstorage123.blob.core.windows.net/aperture/index.html
+```
 
-## Using the website
+Replace the example account and container names with your actual names.
 
-- Click Portfolio, About or Contact to navigate to the relevant section.
-- Use the carousel arrows or indicators to view the three landscape photographs. On touchscreens, swipe left or right. When a carousel control has keyboard focus, the left and right arrow keys also work.
-- Scroll down to view the portrait and detail collection.
-- Enter a term such as `winter`, `ocean`, `autumn` or `heather` in the search field. Search is case-insensitive and updates the available photographs as you type. Press Search to jump to the filtered gallery, or Clear search to restore the collection.
+Paste the full URL into a private browser window and check that the website opens without an Azure sign-in prompt.
 
-## Customize
+**Important:** Include `index.html` in the URL. A normal blob container does not automatically load an index page when you visit the container URL.
 
-All changes can be made in the single HTML file using a text editor such as Visual Studio Code.
+Congratulations! Your website is now hosted in the cloud and can be accessed using its public blob URL.
 
-| What to change | Where to edit |
-| --- | --- |
-| Business name, page title and description | Header, navigation, About section, footer and HTML metadata |
-| Colours, typography and responsive styling | Embedded `<style>` section |
-| Hero image and headline | `#home` section |
-| Images, titles, captions and alternative text | `#landscapeCarousel` and `#portraits` sections |
-| Generic business contact details | `#contact` section |
-| Carousel and search behavior | Embedded `<script>` section |
+## 5. Optional — Upload your own images
 
-### Update contact information
+If you want to use your own photographs:
 
-Replace the sample address, email, telephone number and business hours in the Contact section with your own business information. The contact details are informational; the site does not send enquiries or store customer data.
-
-### Use your own Azure Storage Account for images
-
-1. Create or select an Azure Storage Account and a container for your public website images.
-2. Upload the seven WebP files using the original filenames, or rename them and update the corresponding image URLs in the HTML.
-3. Ensure each image URL is publicly readable for site visitors. For a normal blob container, use the appropriate public read configuration if permitted; alternatively, serve public images from a static website's public endpoint.
-4. Replace the image base URL in all seven `src` attributes with your own image folder URL.
-5. Check every image in a private browser window before publishing.
+1. Upload the image files to your public container, optionally using an `images` folder.
+2. Copy each image's public blob URL.
+3. Replace the corresponding image `src` value in `index.html`.
+4. Save and upload the updated HTML file to the same container, replacing the old file.
 
 Example:
 
 ```html
 <img
   src="https://YOUR-ACCOUNT.blob.core.windows.net/YOUR-CONTAINER/images/image1.webp"
-  alt="Rocky coastline and sea arch at sunset">
+  alt="A beautiful coastal landscape">
 ```
 
-Use only public website assets in the public image container. Do not embed storage account keys, credentials or private access tokens in the HTML.
+## 6. Optional — Custom domain using masked URL forwarding
 
-## Deploy to Azure Storage
+Instead of sharing the long Azure Blob Storage URL, you can use an existing GoDaddy domain with **Forward with masking**. Visitors will see your custom domain in their browser's address bar while the forwarding service displays your Azure-hosted webpage.
 
-1. Sign in to the Azure portal and create or select a Storage Account.
-2. Open **Static website** under the storage account's data management settings.
-3. Enable static website hosting and set **Index document name** to `index.html`.
-4. Leave the error document unset unless you have created a separate custom error page. The website uses anchor links rather than client-side page routing, so an SPA fallback is not needed.
-5. Save the settings. Azure creates a special container named `$web`.
-6. Rename `APERTURE_Small_Business.html` to `index.html` and upload it to the root of the `$web` container.
-7. Copy the Primary endpoint from the Static website settings and open it in a browser.
-
-Example website URL:
+For example:
 
 ```text
-https://YOUR-ACCOUNT.zXX.web.core.windows.net/
+Your custom domain:
+https://www.yourdomain.com
+
+Forwarding destination:
+https://YOUR-ACCOUNT.blob.core.windows.net/YOUR-CONTAINER/index.html
 ```
 
-Use the actual endpoint displayed in your Azure portal. The existing Blob Storage image URLs work independently of where the HTML is hosted, provided they are accessible.
+### Configure GoDaddy forwarding
 
-### Optional: GoDaddy custom domain with HTTPS
+1. Sign in to [GoDaddy](https://www.godaddy.com) using the domain owner's account.
+2. Open the domain in your Domain Portfolio.
+3. Go to **DNS**, then **Forwarding**.
+4. Add forwarding for the domain or for a subdomain such as `www`.
+5. Choose HTTPS for the destination and enter the full Azure Blob Storage URL, including `index.html`.
+6. Select **Forward with masking** as the forwarding type.
+7. Continue and enter the requested website details, for example:
+   - **Title:** APERTURE | Nature in Focus
+   - **Description:** A student-created nature photography website.
+   - **Keywords:** photography, nature, landscape, student project
+8. Save the forwarding settings.
+9. Allow time for DNS changes to propagate, which may take up to 48 hours.
+10. Open the custom domain and verify that it displays your website and that the browser address bar retains the custom domain. Check HTTPS and test the carousel and search.
 
-The Azure-provided static website endpoint already supports HTTPS. A custom domain is optional.
+If the domain already hosts a website or email service, ask the domain owner or instructor before changing domain settings or nameservers.
 
-For a new Azure-based custom-domain deployment with HTTPS, consider Azure Front Door Standard or Premium:
+Masked forwarding is suitable for a simple training demonstration, but it does not turn the custom domain into the actual Azure hosting endpoint. The webpage is displayed through the forwarding service, which can affect search engine visibility and compatibility. Some destinations do not support masking. If it does not display correctly, use the original direct Azure URL (or standard forwarding without masking, which displays the Azure destination URL).
 
-1. Create an Azure Front Door profile and endpoint.
-2. Configure the Storage Account's **static website endpoint** as the origin, matching the origin host header to that endpoint.
-3. Configure a route to the origin and verify that the Front Door endpoint displays the website.
-4. Add your custom domain (for example, `www.yourdomain.com`) in Front Door.
-5. In GoDaddy DNS, create the domain-validation record and CNAME record requested by Front Door. Use the exact DNS values shown in the Azure portal.
-6. Associate the domain with the route and complete HTTPS certificate provisioning.
-7. Verify that `https://www.yourdomain.com` loads correctly.
+## 7. Final checklist
 
-**Important:** Azure CDN Standard from Microsoft (classic) no longer supports new profiles or custom domain onboarding. Use the current Front Door documentation rather than creating a classic CDN profile for a new website.
-
-### Cost considerations
-
-- Azure Storage charges depend on storage consumption, requests and outbound data.
-- A custom domain involves registrar fees.
-- Azure Front Door has separate pricing and can substantially increase monthly costs. It is not required for hosting via the default Azure static website endpoint.
-- Check the Azure pricing calculator for your region and anticipated usage instead of relying on a fixed monthly cost estimate.
-
-## Deployment checklist
-
-Before uploading:
-
-- [ ] Rename the HTML file to `index.html`.
-- [ ] Replace sample address, email, telephone and business hours.
-- [ ] Confirm the existing image URLs are publicly accessible.
-- [ ] Test all navigation links.
-- [ ] Test carousel arrows, indicators and mobile swipe.
-- [ ] Test search, including a term with no matches and clearing the search.
-- [ ] Check desktop and mobile layouts.
-
-After uploading:
-
-- [ ] Verify the Azure static website endpoint.
-- [ ] Confirm that the hero and six collection photographs load.
-- [ ] Confirm the carousel, search and contact details work as intended.
-- [ ] If a custom domain is configured, verify DNS resolution and HTTPS.
-- [ ] Test on multiple browsers and mobile devices.
+- [ ] My website has a customized business name and content.
+- [ ] My website works on a desktop and mobile screen.
+- [ ] The carousel and search bar work.
+- [ ] All images load correctly.
+- [ ] I have uploaded `index.html` to a normal public Azure Blob container.
+- [ ] The complete public Azure blob URL opens without signing in.
+- [ ] I have not published private personal information or secrets.
+- [ ] If using a custom domain, I have tested masked forwarding.
 
 ## Troubleshooting
 
-| Issue | What to check |
+| Problem | What to check |
 | --- | --- |
-| Homepage returns 404 | Confirm the exact index filename and that it is uploaded to the root of `$web`. Azure blob paths are case-sensitive. |
-| Missing photographs | Open the image URL directly. Check the account, container, image path, filename case and public read access. |
-| Search or carousel does not respond | Ensure JavaScript is enabled and the embedded script has not been removed or corrupted. Check the browser developer console for errors. |
-| Changes are not visible | Refresh without cache or open a private window. If using Front Door caching, purge the updated content if needed. |
-| Custom domain does not load | Check DNS validation, CNAME mapping, Front Door route association and DNS propagation. |
-| Custom domain HTTPS fails | Check that the Front Door certificate is provisioned and associated with the domain. |
+| Azure URL shows 403 or an authorization error | Verify that the instructor permits public blob access at the storage account level and that the container uses Blob-level anonymous read access. |
+| Azure URL shows 404 | Check the account name, container name and exact filename, including `index.html`. |
+| Browser downloads the HTML file | Confirm the uploaded blob's Content-Type is `text/html` and its content disposition is not attachment. |
+| Images do not appear | Open the image URL directly and check the filename and public access. |
+| My changes are not visible | Replace the old HTML blob and refresh the browser. |
+| Custom domain does not work | Check the forwarding destination, DNS propagation and HTTPS. Test the original Azure URL separately. |
 
-## References
+## Helpful links
 
-- [Azure Storage static website hosting](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-static-website)
-- [Host a static website in Azure Storage](https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blob-static-website-how-to)
-- [Azure Front Door custom domain setup](https://learn.microsoft.com/en-us/azure/frontdoor/standard-premium/how-to-add-custom-domain)
-- [Azure Front Door and classic CDN migration FAQ](https://learn.microsoft.com/en-us/azure/frontdoor/migration-faq)
+- [Microsoft Learn — Allow anonymous read access to Azure blobs](https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-configure)
+- [GoDaddy — Forward my domain](https://www.godaddy.com/help/forward-my-godaddy-domain-12123)
+- [GoDaddy — Understand domain forwarding types](https://www.godaddy.com/en-au/help/what-forwarding-types-are-available-2376)
 - [Azure pricing calculator](https://azure.microsoft.com/en-us/pricing/calculator/)
-- [GoDaddy: Add a CNAME record](https://www.godaddy.com/help/add-a-cname-record-19236)
+
+Azure Storage usage may incur charges. Use the resources provided by your instructor and remove unneeded training resources after the course.
